@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HariShankar S — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070c18;--sur:#0f1724;--sur2:#161f30;--sur3:#1c2840;--ac:#00d4ff;--ac2:#7c3aed;--ac3:#10b981;--tx:#e2e8f0;--mu:#64748b;--br:#1e293b;--nw:248px;--r:14px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tx);display:flex;min-height:100vh;overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;width:var(--nw);height:100vh;background:var(--sur);border-right:1px solid var(--br);display:flex;flex-direction:column;padding:28px 16px;z-index:100;gap:3px;}
+.nbrand{display:flex;align-items:center;gap:10px;margin-bottom:20px;}
+.nav{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--ac),var(--ac2));display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:0.88rem;color:#fff;flex-shrink:0;}
+.nnm{font-family:'Syne',sans-serif;font-size:0.93rem;font-weight:800;line-height:1.15;}
+.nnm small{font-size:0.6rem;font-weight:400;letter-spacing:0.1em;text-transform:uppercase;color:var(--mu);display:block;margin-top:1px;}
+.nstat{display:flex;align-items:center;gap:7px;padding:8px 11px;border-radius:9px;background:rgba(16,185,129,.06);border:1px solid rgba(16,185,129,.16);margin-bottom:6px;}
+.sdot{width:7px;height:7px;border-radius:50%;background:var(--ac3);flex-shrink:0;animation:pu 2s infinite;}
+@keyframes pu{0%,100%{box-shadow:0 0 0 2px rgba(16,185,129,.2);}50%{box-shadow:0 0 0 5px rgba(16,185,129,.05);}}
+.stx{font-size:0.68rem;color:var(--ac3);font-weight:700;letter-spacing:.04em;}
+.nl{display:flex;align-items:center;gap:9px;padding:10px 11px;border-radius:9px;text-decoration:none;color:var(--mu);font-size:0.82rem;font-weight:500;transition:all .18s;border:1px solid transparent;cursor:pointer;user-select:none;}
+.nl:hover{background:var(--sur2);color:var(--tx);border-color:var(--br);}
+.nl.active{background:rgba(0,212,255,.07);color:var(--ac);border-color:rgba(0,212,255,.18);}
+.nl svg{width:14px;height:14px;flex-shrink:0;}
+.nd{height:1px;background:var(--br);margin:8px 0;}
+.nft{margin-top:auto;font-size:0.66rem;color:var(--mu);line-height:1.7;}
+.nft a{color:var(--ac);text-decoration:none;}
+
+/* MAIN */
+main{margin-left:var(--nw);flex:1;padding:0 52px 80px;max-width:calc(100% - var(--nw));}
+section{min-height:100vh;padding-top:64px;display:none;animation:fi .36s ease;}
+section.active{display:block;}
+@keyframes fi{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+.sh{margin-bottom:40px;}
+.stag{font-size:.65rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ac);margin-bottom:6px;}
+.sttl{font-family:'Syne',sans-serif;font-size:clamp(1.7rem,3vw,2.5rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;}
+
+/* HOME */
+.hero{padding-top:90px;max-width:700px;}
+.hbdg{display:inline-flex;align-items:center;gap:7px;background:rgba(0,212,255,.07);border:1px solid rgba(0,212,255,.2);color:var(--ac);font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:99px;margin-bottom:24px;}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(2.4rem,5vw,3.8rem);font-weight:800;letter-spacing:-.03em;line-height:1.06;margin-bottom:16px;}
+.hl{background:linear-gradient(120deg,var(--ac),var(--ac2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero p{font-size:.97rem;color:var(--mu);line-height:1.8;margin-bottom:32px;font-weight:300;max-width:560px;}
+.hcta{display:flex;gap:10px;flex-wrap:wrap;}
+.btn{padding:10px 22px;border-radius:9px;font-weight:600;font-size:.82rem;cursor:pointer;border:none;transition:all .2s;letter-spacing:.02em;font-family:'DM Sans',sans-serif;display:inline-flex;align-items:center;gap:7px;}
+.bp{background:var(--ac);color:#070c18;}
+.bp:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,212,255,.26);}
+.bo{background:transparent;color:var(--tx);border:1px solid var(--br);}
+.bo:hover{border-color:var(--ac);color:var(--ac);}
+.bg2{background:var(--sur2);color:var(--mu);border:1px solid var(--br);}
+.bg2:hover{color:var(--tx);border-color:var(--mu);}
+.hsts{display:flex;gap:36px;flex-wrap:wrap;margin-top:48px;padding-top:36px;border-top:1px solid var(--br);}
+.snum{font-family:'Syne',sans-serif;font-size:1.9rem;font-weight:800;color:var(--ac);display:block;}
+.slbl{font-size:.68rem;color:var(--mu);text-transform:uppercase;letter-spacing:.09em;}
+
+/* SKILLS */
+.skgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(248px,1fr));gap:14px;}
+.skc{background:var(--sur);border:1px solid var(--br);border-radius:var(--r);padding:20px;transition:all .28s;position:relative;overflow:hidden;}
+.skc::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--c1),var(--c2));opacity:0;transition:opacity .28s;}
+.skc:hover{transform:translateY(-4px);border-color:var(--c1);}
+.skc:hover::before{opacity:.05;}
+.skc *{position:relative;}
+.skico{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.15rem;margin-bottom:12px;background:var(--sur2);}
+.skc h3{font-family:'Syne',sans-serif;font-size:.9rem;font-weight:700;margin-bottom:4px;}
+.skc p{font-size:.76rem;color:var(--mu);line-height:1.6;}
+.sbw{margin-top:12px;}
+.sbpct{font-size:.66rem;color:var(--mu);margin-bottom:4px;text-align:right;font-weight:600;}
+.sbbg{height:3px;background:var(--sur3);border-radius:99px;overflow:hidden;}
+.sbf{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--c1),var(--c2));transition:width 1.1s cubic-bezier(.4,0,.2,1);width:0;}
+.sbf.a{width:var(--pct);}
+
+/* PROJECTS */
+.pjgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px;}
+.pjc{background:var(--sur);border:1px solid var(--br);border-radius:18px;padding:26px;transition:all .28s;position:relative;overflow:hidden;}
+.pjc::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--c1),var(--c2));opacity:0;transition:opacity .28s;}
+.pjc:hover{transform:translateY(-5px);border-color:rgba(0,212,255,.2);}
+.pjc:hover::after{opacity:1;}
+.pje{font-size:1.9rem;margin-bottom:14px;display:block;}
+.pjc h3{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:8px;letter-spacing:-.02em;}
+.pjc p{font-size:.81rem;color:var(--mu);line-height:1.75;margin-bottom:14px;}
+.tags{display:flex;flex-wrap:wrap;gap:5px;}
+.tag{padding:3px 9px;border-radius:99px;font-size:.67rem;font-weight:600;background:var(--sur2);color:var(--mu);border:1px solid var(--br);}
+.tag.ac{background:rgba(0,212,255,.07);color:var(--ac);border-color:rgba(0,212,255,.2);}
+
+/* RESUME PAGE */
+.rvbn{background:linear-gradient(135deg,rgba(0,212,255,.06),rgba(124,58,237,.06));border:1px solid rgba(0,212,255,.18);border-radius:var(--r);padding:20px 24px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.rvbni h3{font-family:'Syne',sans-serif;font-size:.93rem;font-weight:700;margin-bottom:2px;}
+.rvbni p{font-size:.77rem;color:var(--mu);}
+.rslyt{display:grid;grid-template-columns:1fr 290px;gap:20px;max-width:940px;}
+.rsc{background:var(--sur);border:1px solid var(--br);border-radius:var(--r);padding:22px;margin-bottom:16px;}
+.rsc h3{font-family:'Syne',sans-serif;font-size:.67rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.rsc h3::after{content:'';flex:1;height:1px;background:var(--br);}
+.tli{display:flex;gap:14px;margin-bottom:18px;}
+.tli:last-child{margin-bottom:0;}
+.tld{display:flex;flex-direction:column;align-items:center;}
+.dt{width:9px;height:9px;border-radius:50%;background:var(--ac);margin-top:4px;flex-shrink:0;box-shadow:0 0 0 3px rgba(0,212,255,.16);}
+.dl{width:1px;flex:1;background:var(--br);margin-top:5px;min-height:18px;}
+.tlb{flex:1;}
+.tldt{font-size:.64rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);margin-bottom:2px;}
+.tlt{font-family:'Syne',sans-serif;font-size:.88rem;font-weight:700;margin-bottom:2px;}
+.tlo{font-size:.74rem;color:var(--mu);margin-bottom:5px;}
+.tlde{font-size:.76rem;color:var(--mu);line-height:1.65;}
+.pgrid{display:flex;flex-wrap:wrap;gap:6px;}
+.pl{padding:4px 11px;border-radius:99px;font-size:.7rem;font-weight:600;background:var(--sur2);color:var(--tx);border:1px solid var(--br);}
+.irow{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:1px solid var(--br);}
+.irow:last-child{border-bottom:none;}
+.ilbl{font-size:.68rem;color:var(--mu);min-width:80px;padding-top:1px;}
+.ival{font-size:.81rem;font-weight:500;}
+.ival a{color:var(--ac);text-decoration:none;}
+
+/* CERTIFICATIONS */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;}
+.ccard{background:var(--sur);border:1px solid var(--br);border-radius:var(--r);overflow:hidden;transition:all .28s;}
+.ccard:hover{transform:translateY(-4px);border-color:rgba(0,212,255,.28);box-shadow:0 12px 32px rgba(0,0,0,.36);}
+.ctop{padding:15px 17px 12px;border-bottom:1px solid var(--br);display:flex;align-items:flex-start;gap:10px;}
+.clogo{width:32px;height:32px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.93rem;background:var(--sur2);flex-shrink:0;}
+.ciss{font-size:.63rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin-bottom:2px;}
+.cnm{font-family:'Syne',sans-serif;font-size:.83rem;font-weight:700;line-height:1.3;}
+.cbot{padding:10px 17px;display:flex;align-items:center;justify-content:space-between;}
+.cdate{font-size:.7rem;color:var(--mu);}
+.cacts{display:flex;align-items:center;gap:6px;}
+.cbdg{padding:2px 8px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);color:var(--ac3);border-radius:99px;font-size:.6rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;}
+.cvbtn{padding:6px 14px;border-radius:7px;background:linear-gradient(135deg,rgba(0,212,255,.1),rgba(124,58,237,.1));border:1px solid rgba(0,212,255,.28);color:var(--ac);font-size:.72rem;font-weight:700;cursor:pointer;transition:all .18s;letter-spacing:.04em;display:flex;align-items:center;gap:5px;font-family:'DM Sans',sans-serif;}
+.cvbtn svg{width:10px;height:10px;}
+.cvbtn:hover{background:linear-gradient(135deg,rgba(0,212,255,.2),rgba(124,58,237,.2));transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,212,255,.15);}
+
+/* CONTACT */
+.colyt{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:860px;}
+.cintro{font-size:.9rem;color:var(--mu);line-height:1.82;margin-bottom:24px;font-weight:300;}
+.citm{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--br);}
+.citm:last-of-type{border-bottom:none;}
+.cico{width:36px;height:36px;border-radius:9px;background:var(--sur2);border:1px solid var(--br);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.cico svg{width:14px;height:14px;stroke:var(--ac);}
+.cilab{font-size:.63rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);margin-bottom:2px;}
+.cival{font-size:.83rem;font-weight:500;}
+.cival a{color:var(--ac);text-decoration:none;}
+.srow{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap;}
+.sbtn{display:flex;align-items:center;gap:7px;padding:9px 14px;border-radius:9px;background:var(--sur);border:1px solid var(--br);color:var(--mu);font-size:.77rem;font-weight:600;text-decoration:none;transition:all .18s;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.sbtn:hover{border-color:var(--ac);color:var(--ac);}
+.sbtn svg{width:13px;height:13px;}
+.cf{background:var(--sur);border:1px solid var(--br);border-radius:var(--r);padding:24px;}
+.cf h3{font-family:'Syne',sans-serif;font-size:.93rem;font-weight:700;margin-bottom:16px;}
+.fg{margin-bottom:13px;}
+.fg label{display:block;font-size:.67rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mu);margin-bottom:5px;}
+.fc{width:100%;padding:9px 12px;background:var(--sur2);border:1px solid var(--br);border-radius:8px;color:var(--tx);font-size:.81rem;font-family:'DM Sans',sans-serif;transition:all .18s;outline:none;resize:none;}
+.fc:focus{border-color:rgba(0,212,255,.4);background:var(--sur3);}
+.fc::placeholder{color:var(--mu);}
+textarea.fc{height:100px;}
+.fsucc{display:none;text-align:center;padding:13px;color:var(--ac3);font-weight:600;font-size:.82rem;background:rgba(16,185,129,.06);border:1px solid rgba(16,185,129,.2);border-radius:8px;margin-top:10px;}
+
+/* ─── OVERLAY SHARED ─── */
+.overlay{display:none;position:fixed;inset:0;background:rgba(3,6,14,.96);z-index:500;flex-direction:column;backdrop-filter:blur(16px);}
+.overlay.open{display:flex;}
+.ov-top{width:100%;padding:12px 24px;background:var(--sur);border-bottom:1px solid var(--br);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.ov-top-l{display:flex;align-items:center;gap:12px;}
+.ov-ico{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;}
+.ov-ico svg{width:14px;height:14px;color:#fff;}
+.ov-tit{font-family:'Syne',sans-serif;font-size:.9rem;font-weight:700;}
+.ov-tit small{font-size:.63rem;color:var(--mu);display:block;margin-top:1px;}
+.ov-acts{display:flex;gap:8px;align-items:center;}
+.ov-cl{width:30px;height:30px;border-radius:7px;background:var(--sur2);border:1px solid var(--br);color:var(--mu);cursor:pointer;font-size:.88rem;display:flex;align-items:center;justify-content:center;transition:all .18s;}
+.ov-cl:hover{color:var(--tx);border-color:var(--mu);}
+.ov-body{flex:1;overflow-y:auto;width:100%;display:flex;justify-content:center;padding:32px 20px 48px;}
+
+/* ─── RESUME DOCUMENT ─── */
+.rdoc{background:#fff;color:#111827;border-radius:12px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.7);font-family:'DM Sans',sans-serif;width:100%;max-width:760px;}
+.rdhead{background:linear-gradient(135deg,#0d1520 0%,#1a2540 60%,#0f1d35 100%);padding:36px 44px 28px;color:#fff;position:relative;overflow:hidden;}
+.rdhead::before{content:'';position:absolute;top:-60px;right:-60px;width:220px;height:220px;border-radius:50%;background:rgba(0,212,255,.05);pointer-events:none;}
+.rdhead::after{content:'';position:absolute;bottom:-40px;left:40%;width:180px;height:180px;border-radius:50%;background:rgba(124,58,237,.05);pointer-events:none;}
+.rdname{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;letter-spacing:-.02em;color:#fff;margin-bottom:4px;position:relative;}
+.rdrole{font-size:.78rem;color:rgba(255,255,255,.48);letter-spacing:.08em;text-transform:uppercase;font-weight:500;margin-bottom:20px;position:relative;}
+.rdcrow{display:flex;flex-wrap:wrap;gap:16px;position:relative;}
+.rdci{display:flex;align-items:center;gap:5px;font-size:.73rem;color:rgba(255,255,255,.68);}
+.rdci svg{width:11px;height:11px;opacity:.55;flex-shrink:0;}
+.rdbody{padding:32px 44px;}
+.rdsec{margin-bottom:26px;}
+.rdstit{font-family:'Syne',sans-serif;font-size:.66rem;font-weight:800;letter-spacing:.17em;text-transform:uppercase;color:#0d1520;margin-bottom:10px;padding-bottom:6px;border-bottom:2px solid #00d4ff;display:inline-block;}
+.rdobj{font-size:.82rem;color:#374151;line-height:1.75;}
+.rdei{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid #f3f4f6;}
+.rdei:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.rdihead{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:2px;}
+.rditit{font-weight:700;font-size:.84rem;color:#111827;}
+.rdidate{font-size:.67rem;color:#6b7280;font-weight:600;background:#f3f4f6;padding:2px 7px;border-radius:99px;white-space:nowrap;flex-shrink:0;margin-left:8px;}
+.rdisub{font-size:.76rem;color:#6b7280;margin-bottom:3px;}
+.rdicgpa{font-size:.7rem;font-weight:700;color:#1e3a5f;background:#dbeafe;padding:2px 8px;border-radius:99px;display:inline-block;margin-top:3px;}
+.rdidesc{font-size:.77rem;color:#4b5563;line-height:1.65;}
+.rdpills{display:flex;flex-wrap:wrap;gap:6px;}
+.rdpl{padding:3px 11px;border-radius:99px;font-size:.7rem;font-weight:600;background:#f3f4f6;color:#374151;border:1px solid #e5e7eb;}
+.rdcerts{list-style:none;}
+.rdcerts li{padding:5px 0;font-size:.78rem;color:#374151;border-bottom:1px solid #f3f4f6;display:flex;align-items:flex-start;gap:7px;}
+.rdcerts li::before{content:'✓';color:#059669;font-weight:700;font-size:.75rem;flex-shrink:0;margin-top:1px;}
+.rdcerts li:last-child{border-bottom:none;}
+
+/* ─── CERTIFICATE CARD ─── */
+.cvcrd{width:100%;max-width:560px;border-radius:16px;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.7);}
+/* Microsoft */
+.ms-hd{background:linear-gradient(135deg,#0067b8,#0090d4);padding:26px 36px;display:flex;align-items:center;gap:14px;}
+.ms-hd-logo{font-size:2.2rem;}
+.ms-hd-brand{font-size:1.1rem;font-weight:800;color:#fff;letter-spacing:-.01em;}
+.ms-hd-sub{font-size:.66rem;color:rgba(255,255,255,.6);margin-top:2px;}
+.cv-body{padding:32px 36px;background:#fff;text-align:center;}
+.cv-lbl{font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#9ca3af;margin-bottom:8px;}
+.cv-nm{font-family:'Syne',sans-serif;font-size:1.85rem;font-weight:800;color:#111827;margin-bottom:14px;letter-spacing:-.02em;}
+.cv-done{font-size:.82rem;color:#6b7280;margin-bottom:7px;}
+.cv-course{font-family:'Syne',sans-serif;font-size:1.12rem;font-weight:700;color:#111827;margin-bottom:18px;line-height:1.3;}
+.cv-date{font-size:.75rem;color:#6b7280;background:#f3f4f6;padding:4px 14px;border-radius:99px;display:inline-block;margin-bottom:26px;}
+.cv-sig{border-top:1px solid #e5e7eb;padding-top:18px;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.cv-sig-name{font-family:Georgia,serif;font-style:italic;font-size:1.3rem;color:#374151;}
+.cv-sig-role{font-size:.7rem;color:#9ca3af;}
+.cv-foot{display:flex;align-items:center;padding:12px 36px;gap:8px;}
+.cv-ver{display:flex;align-items:center;gap:5px;font-size:.7rem;font-weight:700;color:#059669;}
+.cv-ver svg{width:12px;height:12px;}
+.cv-no{font-size:.64rem;color:#9ca3af;margin-left:auto;}
+/* TN cert */
+.tn-hd{background:linear-gradient(135deg,#1a0f3d,#2d1a6e);padding:24px 36px;text-align:center;}
+.tn-hd-brand{font-size:1rem;font-weight:800;color:#fff;letter-spacing:.04em;}
+.tn-hd-sub{font-size:.61rem;color:rgba(255,255,255,.5);margin-top:4px;line-height:1.6;}
+.tn-body{padding:28px 36px;background:#fff;text-align:center;}
+.tn-main{font-family:'Syne',sans-serif;font-size:1.35rem;font-weight:800;color:#1a0f3d;margin-bottom:16px;letter-spacing:.02em;}
+/* Generic */
+.gen-hd{padding:24px 36px;text-align:center;}
+.gen-hd-brand{font-size:1.15rem;font-weight:800;color:#fff;letter-spacing:.02em;}
+.gen-body{padding:28px 36px;background:#fff;text-align:center;}
+.gen-foot{padding:12px 36px;display:flex;align-items:center;gap:8px;}
+.gen-ver{display:flex;align-items:center;gap:5px;font-size:.7rem;font-weight:700;color:rgba(255,255,255,.9);}
+.gen-ver svg{width:12px;height:12px;}
+
+/* SCROLL */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--br);border-radius:99px;}
+
+/* MOBILE */
+@media(max-width:900px){.rslyt,.colyt{grid-template-columns:1fr;}}
+@media(max-width:768px){:root{--nw:0px;}nav{transform:translateX(-100%);width:234px;transition:transform .26s;}nav.open{transform:translateX(0);}main{margin-left:0;padding:0 16px 60px;max-width:100%;}.mbtn{display:flex!important;}.hero{padding-top:60px;}.rdhead{padding:24px 24px 20px;}.rdbody{padding:20px 24px;}}
+.mbtn{display:none;position:fixed;top:12px;left:12px;z-index:200;background:var(--sur);border:1px solid var(--br);border-radius:8px;padding:8px;cursor:pointer;flex-direction:column;gap:4px;}
+.mbtn span{display:block;width:16px;height:2px;background:var(--tx);border-radius:2px;}
+</style>
+</head>
+<body>
+
+<button class="mbtn" onclick="document.getElementById('sb').classList.toggle('open')">
+  <span></span><span></span><span></span>
+</button>
+
+<!-- ─── SIDEBAR ─── -->
+<nav id="sb">
+  <div class="nbrand">
+    <div class="nav">HS</div>
+    <div class="nnm">HariShankar S<small>Java Developer</small></div>
+  </div>
+  <div class="nstat"><div class="sdot"></div><span class="stx">Open to Work</span></div>
+  <a class="nl active" data-s="home" onclick="go('home',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>Home</a>
+  <a class="nl" data-s="skills" onclick="go('skills',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>Skills</a>
+  <a class="nl" data-s="projects" onclick="go('projects',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>Projects</a>
+  <a class="nl" data-s="resume" onclick="go('resume',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Resume</a>
+  <a class="nl" data-s="certifications" onclick="go('certifications',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>Certifications</a>
+  <a class="nl" data-s="contact" onclick="go('contact',this)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Contact</a>
+  <div class="nd"></div>
+  <div class="nft"><a href="mailto:harisakthivel32@gmail.com">harisakthivel32@gmail.com</a><br>+91 8825717090 · Theni, TN</div>
+</nav>
+
+<main>
+<!-- HOME -->
+<section id="home" class="active">
+  <div class="hero">
+    <div class="hbdg"><svg width="7" height="7" viewBox="0 0 7 7"><circle cx="3.5" cy="3.5" r="3.5" fill="#00d4ff"/></svg>Available for opportunities</div>
+    <h1>Hi, I'm<br><span class="hl">HariShankar S</span></h1>
+    <p>A passionate Java & Full-Stack Developer with expertise in React, Python, SQL and Microsoft Azure cloud technologies. I build scalable web applications and turn complex problems into elegant solutions.</p>
+    <div class="hcta">
+      <button class="btn bp" onclick="go('projects',document.querySelector('[data-s=projects]'))"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="3" width="20" height="14" rx="2"/></svg>View Projects</button>
+      <button class="btn bo" onclick="openRV()"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>View Resume</button>
+      <button class="btn bg2" onclick="go('contact',document.querySelector('[data-s=contact]'))"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Contact Me</button>
+    </div>
+    <div class="hsts">
+      <div><span class="snum">2</span><span class="slbl">Projects</span></div>
+      <div><span class="snum">7+</span><span class="slbl">Certifications</span></div>
+      <div><span class="snum">4mo</span><span class="slbl">Internship</span></div>
+      <div><span class="snum">7+</span><span class="slbl">Tech Skills</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sh"><div class="stag">Technical Expertise</div><div class="sttl">Skills & Technologies</div></div>
+  <div class="skgr">
+    <div class="skc" style="--c1:#f89820;--c2:#f0a500"><div class="skico">☕</div><h3>Java</h3><p>Core Java, OOP principles, data structures and application logic.</p><div class="sbw"><div class="sbpct">80%</div><div class="sbbg"><div class="sbf" style="--pct:80%"></div></div></div></div>
+    <div class="skc" style="--c1:#3776ab;--c2:#ffd343"><div class="skico">🐍</div><h3>Python</h3><p>Data analysis, ML models with Pandas, Scikit-learn & Logistic Regression.</p><div class="sbw"><div class="sbpct">82%</div><div class="sbbg"><div class="sbf" style="--pct:82%"></div></div></div></div>
+    <div class="skc" style="--c1:#61dafb;--c2:#0d7aa8"><div class="skico">⚛️</div><h3>React.js</h3><p>Component-based UIs, hooks, state management and responsive design.</p><div class="sbw"><div class="sbpct">75%</div><div class="sbbg"><div class="sbf" style="--pct:75%"></div></div></div></div>
+    <div class="skc" style="--c1:#f7df1e;--c2:#e6c200"><div class="skico">🌐</div><h3>HTML / CSS / JS</h3><p>Semantic HTML, modern CSS layouts, and interactive JavaScript.</p><div class="sbw"><div class="sbpct">85%</div><div class="sbbg"><div class="sbf" style="--pct:85%"></div></div></div></div>
+    <div class="skc" style="--c1:#00758f;--c2:#f29111"><div class="skico">🗄️</div><h3>SQL / MySQL</h3><p>Database design, queries, joins and data management.</p><div class="sbw"><div class="sbpct">78%</div><div class="sbbg"><div class="sbf" style="--pct:78%"></div></div></div></div>
+    <div class="skc" style="--c1:#0089d6;--c2:#00b4d8"><div class="skico">☁️</div><h3>Microsoft Azure</h3><p>Cloud infrastructure, AI services and Power Platform solutions.</p><div class="sbw"><div class="sbpct">70%</div><div class="sbbg"><div class="sbf" style="--pct:70%"></div></div></div></div>
+    <div class="skc" style="--c1:#f05033;--c2:#ff6b35"><div class="skico">🔧</div><h3>Git & VS Code</h3><p>Version control, collaborative workflows and development tooling.</p><div class="sbw"><div class="sbpct">76%</div><div class="sbbg"><div class="sbf" style="--pct:76%"></div></div></div></div>
+    <div class="skc" style="--c1:#dd0031;--c2:#c3002f"><div class="skico">🅰️</div><h3>Angular JS</h3><p>Component architecture, two-way binding and front-end frameworks.</p><div class="sbw"><div class="sbpct">65%</div><div class="sbbg"><div class="sbf" style="--pct:65%"></div></div></div></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sh"><div class="stag">What I've Built</div><div class="sttl">Featured Projects</div></div>
+  <div class="pjgr">
+    <div class="pjc" style="--c1:#3776ab;--c2:#ffd343">
+      <span class="pje">📊</span>
+      <h3>Bank Marketing Campaign Success Prediction</h3>
+      <p>A predictive ML model identifying customers likely to respond to bank marketing campaigns. Incorporated customer segmentation to enhance targeting accuracy and campaign success rates using classification algorithms.</p>
+      <div class="tags"><span class="tag ac">Python</span><span class="tag ac">Machine Learning</span><span class="tag">Pandas</span><span class="tag">Scikit-learn</span><span class="tag">Logistic Regression</span><span class="tag">Customer Segmentation</span></div>
+    </div>
+    <div class="pjc" style="--c1:#61dafb;--c2:#0d7aa8">
+      <span class="pje">🐾</span>
+      <h3>Pet Paradise Spot — Web Application</h3>
+      <p>A full-stack web application helping users explore pet adoption services and purchase pet products. Features a responsive React.js frontend with integrated database management for pets, users and adoption requests.</p>
+      <div class="tags"><span class="tag ac">React.js</span><span class="tag ac">JavaScript</span><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">MySQL</span><span class="tag">Full Stack</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- RESUME PAGE -->
+<section id="resume">
+  <div class="sh"><div class="stag">Professional Background</div><div class="sttl">Resume</div></div>
+  <div class="rvbn">
+    <div class="rvbni">
+      <h3>📄 HariShankar S — Full Resume</h3>
+      <p>Java Developer · MCA Graduate · Microsoft Azure Certified · Theni, Tamil Nadu</p>
+    </div>
+    <button class="btn bp" onclick="openRV()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      View Full Resume
+    </button>
+  </div>
+  <div class="rslyt">
+    <div>
+      <div class="rsc">
+        <h3>Education</h3>
+        <div class="tli"><div class="tld"><div class="dt"></div><div class="dl"></div></div><div class="tlb"><div class="tldt">2023 — 2025</div><div class="tlt">Master of Computer Applications (MCA)</div><div class="tlo">Nehru Institute of IT and Management, Coimbatore</div><div class="tlde">CGPA: 7.1 · Software engineering, databases and web technologies.</div></div></div>
+        <div class="tli"><div class="tld"><div class="dt"></div></div><div class="tlb"><div class="tldt">2020 — 2023</div><div class="tlt">B.Sc. Computer Science</div><div class="tlo">Cape Arts and Science College, Kanyakumari</div><div class="tlde">CGPA: 8.1 · Strong foundation in programming and CS fundamentals.</div></div></div>
+      </div>
+      <div class="rsc">
+        <h3>Experience</h3>
+        <div class="tli"><div class="tld"><div class="dt"></div></div><div class="tlb"><div class="tldt">Feb 2025 — May 2025</div><div class="tlt">Python Intern</div><div class="tlo">Gateway Software Solutions</div><div class="tlde">4-month internship on Python development. Worked on real-world projects with exposure to AI, automation and collaborative development environments.</div></div></div>
+      </div>
+      <div class="rsc">
+        <h3>Career Objective</h3>
+        <p style="font-size:.81rem;color:var(--mu);line-height:1.75">To start my career as a Java Developer with knowledge of Java, Spring Boot, SQL and web technologies including HTML, CSS, JavaScript and React. Interested in developing scalable web applications and growing in a dynamic development environment.</p>
+      </div>
+    </div>
+    <div>
+      <div class="rsc">
+        <h3>Contact</h3>
+        <div class="irow"><span class="ilbl">Email</span><span class="ival"><a href="mailto:harisakthivel32@gmail.com">harisakthivel32@gmail.com</a></span></div>
+        <div class="irow"><span class="ilbl">Phone</span><span class="ival">+91 8825717090</span></div>
+        <div class="irow"><span class="ilbl">Location</span><span class="ival">Theni, Tamil Nadu</span></div>
+        <div class="irow"><span class="ilbl">LinkedIn</span><span class="ival"><a href="https://linkedin.com/in/harishankar08/" target="_blank">harishankar08</a></span></div>
+        <div class="irow"><span class="ilbl">GitHub</span><span class="ival"><a href="https://github.com/hari080802" target="_blank">hari080802</a></span></div>
+      </div>
+      <div class="rsc">
+        <h3>Tech Stack</h3>
+        <div class="pgrid"><span class="pl">Java</span><span class="pl">Python</span><span class="pl">React.js</span><span class="pl">JavaScript</span><span class="pl">HTML/CSS</span><span class="pl">MySQL</span><span class="pl">Angular JS</span><span class="pl">Git</span><span class="pl">MS Azure</span><span class="pl">Power Platform</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="sh"><div class="stag">Credentials & Achievements</div><div class="sttl">Certifications</div></div>
+  <div class="cgrid">
+    <div class="ccard"><div class="ctop"><div class="clogo">🪟</div><div><div class="ciss">Microsoft</div><div class="cnm">Introduction to Cloud Infrastructure</div></div></div><div class="cbot"><span class="cdate">March 4, 2026</span><div class="cacts"><span class="cbdg">Verified</span><button class="cvbtn" onclick="openCV('ms','Introduction to Cloud Infrastructure','March 4, 2026','')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>View</button></div></div></div>
+    <div class="ccard"><div class="ctop"><div class="clogo">🪟</div><div><div class="ciss">Microsoft</div><div class="cnm">Introduction to AI in Azure</div></div></div><div class="cbot"><span class="cdate">March 6, 2026</span><div class="cacts"><span class="cbdg">Verified</span><button class="cvbtn" onclick="openCV('ms','Introduction to AI in Azure','March 6, 2026','')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>View</button></div></div></div>
+    <div class="ccard"><div class="ctop"><div class="clogo">🪟</div><div><div class="ciss">Microsoft</div><div class="cnm">Develop Solutions for Microsoft Azure</div></div></div><div class="cbot"><span class="cdate">March 4, 2026</span><div class="cacts"><span class="cbdg">Verified</span><button class="cvbtn" onclick="openCV('ms','Develop Solutions for Microsoft Azure','March 4, 2026','')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>View</button></div></div></div>
+    <div class="ccard"><div class="ctop"><div class="clogo">🪟</div><div><div class="ciss">Microsoft</div><div class="cnm">Microsoft Power Platform Solution Architect</div></div></div><div class="cbot"><span class="cdate">March 4, 2026</span><div class="cacts"><span class="cbdg">Verified</span><button class="cvbtn" onclick="openCV('ms','Microsoft Power Platform Solution Architect','March 4, 2026','')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>View</button></div></div></div>
+    <div class="ccard"><div class="ctop"><div class="clogo">🏛️</div><div><div class="ciss">TN Skill Corporation · NCVET</div><div class="cnm">Junior Software Developer — IT-ITeS Sector</div></div></div><div class="cbot"><span class="cdate">March 10, 2026</span><div class="cacts"><span class="cbdg">Verified</span><button class="cvbtn" onclick="openCV('tn','Junior Software Developer','March 10, 2026','TNSC-VN-ITS-JUN-0326-0405')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>View</button></div></div></div>
+    <div class="ccard"><div class="ctop"><div class="clogo">🎓</div><div><div class="ciss">Udemy</div><div class="cnm">Python Programming</div></div></div><div class="cbot"><span class="cdate">2024</span><div class="cacts"><span class="cbdg">Verified</span><button class="cvbtn" onclick="openCV('udemy','Python Programming','2024','')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>View</button></div></div></div>
+    <div class="ccard"><div class="ctop"><div class="clogo">🔵</div><div><div class="ciss">IBM Skills</div><div class="cnm">Angular JS</div></div></div><div class="cbot"><span class="cdate">2024</span><div class="cacts"><span class="cbdg">Verified</span><button class="cvbtn" onclick="openCV('ibm','Angular JS','2024','')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>View</button></div></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sh"><div class="stag">Let's Connect</div><div class="sttl">Get in Touch</div></div>
+  <div class="colyt">
+    <div>
+      <p class="cintro">I'm actively looking for Java Developer and Full-Stack opportunities. Whether you have an opening, a project idea, or just want to connect — my inbox is always open!</p>
+      <div class="citm"><div class="cico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div><div class="cilab">Email</div><div class="cival"><a href="mailto:harisakthivel32@gmail.com">harisakthivel32@gmail.com</a></div></div></div>
+      <div class="citm"><div class="cico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013 12.79a19.79 19.79 0 01-3.07-8.67A2 2 0 011.92 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div><div><div class="cilab">Phone</div><div class="cival"><a href="tel:+918825717090">+91 8825717090</a></div></div></div>
+      <div class="citm"><div class="cico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="cilab">Location</div><div class="cival">Theni, Tamil Nadu, India</div></div></div>
+      <div class="citm"><div class="cico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg></div><div><div class="cilab">Education</div><div class="cival">MCA — Nehru Institute, Coimbatore</div></div></div>
+      <div class="srow">
+        <a class="sbtn" href="https://linkedin.com/in/harishankar08/" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a>
+        <a class="sbtn" href="https://github.com/hari080802" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>GitHub</a>
+        <button class="sbtn" onclick="openRV()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>View Resume</button>
+      </div>
+    </div>
+    <div>
+      <div class="cf">
+        <h3>Send a Message</h3>
+        <div class="fg"><label>Your Name</label><input type="text" class="fc" placeholder="e.g. Ravi Kumar" id="cfn"></div>
+        <div class="fg"><label>Email Address</label><input type="email" class="fc" placeholder="you@example.com" id="cfe"></div>
+        <div class="fg"><label>Subject</label><input type="text" class="fc" placeholder="Job Opportunity / Collaboration..." id="cfs"></div>
+        <div class="fg"><label>Message</label><textarea class="fc" placeholder="Hi HariShankar, I'd like to discuss..." id="cfm"></textarea></div>
+        <button class="btn bp" style="width:100%;justify-content:center;" onclick="sendMsg()">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Send Message
+        </button>
+        <div class="fsucc" id="cfsucc">✅ Email client opened with your message pre-filled!</div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ═══ RESUME FULLSCREEN VIEWER ═══ -->
+<div class="overlay" id="rvo">
+  <div class="ov-top">
+    <div class="ov-top-l">
+      <div class="ov-ico" style="background:linear-gradient(135deg,var(--ac),var(--ac2))"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+      <div class="ov-tit">HariShankar S — Resume<small>Java Developer · Full-Stack · Microsoft Azure</small></div>
+    </div>
+    <div class="ov-acts">
+      <a class="btn bo" href="mailto:harisakthivel32@gmail.com?subject=Job Opportunity" style="padding:6px 14px;font-size:.74rem;text-decoration:none;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>Contact HR</a>
+      <button class="ov-cl" onclick="closeRV()">✕</button>
+    </div>
+  </div>
+  <div class="ov-body">
+    <div class="rdoc">
+      <div class="rdhead">
+        <div class="rdname">HariShankar S</div>
+        <div class="rdrole">Java Developer · Full Stack · Microsoft Azure · Theni, Tamil Nadu</div>
+        <div class="rdcrow">
+          <div class="rdci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>harisakthivel32@gmail.com</div>
+          <div class="rdci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013 12.79a19.79 19.79 0 01-3.07-8.67A2 2 0 011.92 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>+91 8825717090</div>
+          <div class="rdci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>linkedin.com/in/harishankar08</div>
+          <div class="rdci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>github.com/hari080802</div>
+        </div>
+      </div>
+      <div class="rdbody">
+        <div class="rdsec"><div class="rdstit">Career Objective</div><p class="rdobj">To start my career as a Java Developer with knowledge of Java, Spring Boot, SQL, and web technologies including HTML, CSS, JavaScript, and React. Interested in developing scalable web applications and applying programming skills to real-world projects while continuously learning and growing in a dynamic development environment.</p></div>
+        <div class="rdsec"><div class="rdstit">Education</div>
+          <div class="rdei"><div class="rdihead"><span class="rditit">Master of Computer Applications (MCA)</span><span class="rdidate">2023 – 2025</span></div><div class="rdisub">Nehru Institute of Information Technology and Management, Coimbatore</div><span class="rdicgpa">CGPA: 7.1</span></div>
+          <div class="rdei"><div class="rdihead"><span class="rditit">Bachelor of Science in Computer Science</span><span class="rdidate">2020 – 2023</span></div><div class="rdisub">Cape Arts and Science College, Kanyakumari</div><span class="rdicgpa">CGPA: 8.1</span></div>
+        </div>
+        <div class="rdsec"><div class="rdstit">Technical Skills</div><div class="rdpills"><span class="rdpl">Java</span><span class="rdpl">Python</span><span class="rdpl">React.js</span><span class="rdpl">JavaScript</span><span class="rdpl">HTML</span><span class="rdpl">CSS</span><span class="rdpl">MySQL</span><span class="rdpl">Angular JS</span><span class="rdpl">Git</span><span class="rdpl">VS Code</span><span class="rdpl">Microsoft Azure</span><span class="rdpl">Power Platform</span></div></div>
+        <div class="rdsec"><div class="rdstit">Experience</div>
+          <div class="rdei"><div class="rdihead"><span class="rditit">Python Intern — Gateway Software Solutions</span><span class="rdidate">Feb – May 2025</span></div><p class="rdidesc">Completed a 4-month internship focused on Python development. Developed strong problem-solving skills with exposure to AI, software development and automation. Collaborated on real-world tech projects with a team-oriented mindset and eagerness to learn.</p></div>
+        </div>
+        <div class="rdsec"><div class="rdstit">Projects</div>
+          <div class="rdei"><div class="rdihead"><span class="rditit">Bank Marketing Campaign Success Prediction</span></div><p class="rdidesc">Built a predictive ML model using Python, Pandas, Scikit-learn and Logistic Regression. Included customer segmentation to improve marketing targeting and campaign success rate.</p></div>
+          <div class="rdei"><div class="rdihead"><span class="rditit">Pet Paradise Spot — Web Application</span></div><p class="rdidesc">Full-stack pet adoption web app built with React.js. Integrated database management for pet details, user information and adoption requests with a responsive and interactive UI.</p></div>
+        </div>
+        <div class="rdsec"><div class="rdstit">Certifications</div>
+          <ul class="rdcerts">
+            <li>Microsoft — Introduction to Cloud Infrastructure (March 2026)</li>
+            <li>Microsoft — Introduction to AI in Azure (March 2026)</li>
+            <li>Microsoft — Develop Solutions for Microsoft Azure (March 2026)</li>
+            <li>Microsoft — Power Platform Solution Architect (March 2026)</li>
+            <li>TN Skill Corporation / NCVET — Junior Software Developer, IT-ITeS (March 2026)</li>
+            <li>Udemy — Python Programming (2024)</li>
+            <li>IBM Skills — Angular JS (2024)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CERTIFICATE VIEWER ═══ -->
+<div class="overlay" id="cvo">
+  <div class="ov-top">
+    <div class="ov-top-l">
+      <div class="ov-ico" style="background:linear-gradient(135deg,#7c3aed,#4f46e5)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg></div>
+      <div class="ov-tit" id="cvtitbar">Certificate<small>HariShankar S · Verified</small></div>
+    </div>
+    <div class="ov-acts">
+      <button class="ov-cl" onclick="closeCV()">✕</button>
+    </div>
+  </div>
+  <div class="ov-body">
+    <div id="cvcon"></div>
+  </div>
+</div>
+
+<script>
+function go(id,el){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nl').forEach(l=>l.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(el)el.classList.add('active');
+  if(id==='skills')setTimeout(()=>document.querySelectorAll('.sbf').forEach(b=>b.classList.add('a')),110);
+  document.getElementById('sb').classList.remove('open');
+}
+function openRV(){document.getElementById('rvo').classList.add('open');document.body.style.overflow='hidden';}
+function closeRV(){document.getElementById('rvo').classList.remove('open');document.body.style.overflow='';}
+
+function openCV(type,course,date,certNo){
+  document.getElementById('cvtitbar').firstChild.textContent=course;
+  const el=document.getElementById('cvcon');
+  const vfoot=`<div class="cv-ver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Certificate Verified</div>${certNo?`<div class="cv-no">Cert No: ${certNo}</div>`:''}`;
+
+  if(type==='ms'){
+    el.innerHTML=`<div class="cvcrd">
+      <div class="ms-hd"><div class="ms-hd-logo">🪟</div><div><div class="ms-hd-brand">Microsoft</div><div class="ms-hd-sub">Official Certificate of Completion</div></div></div>
+      <div class="cv-body">
+        <div class="cv-lbl">This is to certify that</div>
+        <div class="cv-nm">HariShankar S</div>
+        <div class="cv-done">has successfully completed</div>
+        <div class="cv-course">${course}</div>
+        <div class="cv-date">${date}</div>
+        <div class="cv-sig"><div class="cv-sig-name">Satya N.</div><div class="cv-sig-role">Satya Narayana Nadella · CEO, Microsoft</div></div>
+      </div>
+      <div class="cv-foot" style="background:#f3f4f6;border-top:1px solid #e5e7eb;">${vfoot}</div>
+    </div>`;
+  } else if(type==='tn'){
+    el.innerHTML=`<div class="cvcrd">
+      <div class="tn-hd"><div class="tn-hd-brand">TN SKILL CORPORATION</div><div class="tn-hd-sub">Recognised Awarding Body (Dual Recognition) · NCVET, Govt. of India<br>Recognition Code: ABDS/0088/SGO/2024/R0</div></div>
+      <div class="tn-body">
+        <div class="tn-main">CERTIFICATE OF RECOGNITION</div>
+        <div class="cv-lbl">Awarded to</div>
+        <div class="cv-nm">Harishankar S</div>
+        <div class="cv-done">for successfully clearing the assessment of <strong>Skill Competency</strong> for</div>
+        <div class="cv-course">${course} — IT-ITeS Sector</div>
+        <div style="font-size:.76rem;color:#6b7280;margin-bottom:12px;">Training Centre: Vinsys IT Services India Limited · Duration: 420 hours</div>
+        <div class="cv-date">${date} · Madurai</div>
+        <div class="cv-sig"><div class="cv-sig-name" style="font-family:Georgia,serif;font-style:italic;font-size:1.15rem;color:#374151;">Kranthi Kumar Pati</div><div class="cv-sig-role">Managing Director, TN Skill Corporation (IAS)</div></div>
+      </div>
+      <div class="cv-foot" style="background:#f3f4f6;border-top:1px solid #e5e7eb;">${vfoot}</div>
+    </div>`;
+  } else if(type==='udemy'){
+    el.innerHTML=`<div class="cvcrd">
+      <div class="gen-hd" style="background:linear-gradient(135deg,#a435f0,#6c0b9e);"><div class="gen-hd-brand">Udemy</div></div>
+      <div class="gen-body">
+        <div class="cv-lbl">Certificate of Completion</div>
+        <div class="cv-nm">HariShankar S</div>
+        <div class="cv-done">has successfully completed</div>
+        <div class="cv-course">${course}</div>
+        <div class="cv-date">${date}</div>
+      </div>
+      <div class="gen-foot" style="background:linear-gradient(135deg,#a435f0,#6c0b9e);"><div class="gen-ver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Certificate Verified</div></div>
+    </div>`;
+  } else if(type==='ibm'){
+    el.innerHTML=`<div class="cvcrd">
+      <div class="gen-hd" style="background:linear-gradient(135deg,#1f70c1,#054ada);"><div class="gen-hd-brand">IBM Skills</div></div>
+      <div class="gen-body">
+        <div class="cv-lbl">Certificate of Completion</div>
+        <div class="cv-nm">HariShankar S</div>
+        <div class="cv-done">has successfully completed</div>
+        <div class="cv-course">${course}</div>
+        <div class="cv-date">${date}</div>
+      </div>
+      <div class="gen-foot" style="background:linear-gradient(135deg,#1f70c1,#054ada);"><div class="gen-ver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Certificate Verified</div></div>
+    </div>`;
+  }
+  document.getElementById('cvo').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeCV(){document.getElementById('cvo').classList.remove('open');document.body.style.overflow='';}
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeRV();closeCV();}});
+
+function sendMsg(){
+  const n=document.getElementById('cfn').value.trim();
+  const e=document.getElementById('cfe').value.trim();
+  const m=document.getElementById('cfm').value.trim();
+  if(!n||!e||!m){alert('Please fill in your name, email and message.');return;}
+  window.location.href=`mailto:harisakthivel32@gmail.com?subject=${encodeURIComponent(document.getElementById('cfs').value||'Portfolio Contact — '+n)}&body=${encodeURIComponent('From: '+n+'\nEmail: '+e+'\n\n'+m)}`;
+  document.getElementById('cfsucc').style.display='block';
+}
+</script>
+</body>
+</html>
